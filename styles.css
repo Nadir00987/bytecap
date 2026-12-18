@@ -495,3 +495,12 @@ meter {
     font-size: 0.85rem;
   }
 }
+
+footer a {
+  color: var(--strong);
+  text-underline-offset: 0.2em;
+}
+
+footer a:hover {
+  text-decoration-thickness: 2px;
+}
