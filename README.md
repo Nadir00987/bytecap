@@ -1,6 +1,6 @@
 # Bytecap
 
-[**Try the live compressor**](https://bytecap-nadir.nadyi-s-0679.chatgpt.site) · [Mobile screenshot](docs/mobile.png) · [MIT](LICENSE)
+[**Try the live compressor**](https://nadir00987.github.io/bytecap/) · [Mobile screenshot](docs/mobile.png) · [MIT](LICENSE)
 
 When a form says “maximum 100 KB”, a quality slider makes you guess. Bytecap checks the encoded bytes against your target. Choose a limit per photo or for one combined PDF.
 
