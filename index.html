@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Fit JPG, PNG and WebP images under a file size limit and combine pages into a PDF."
+    />
+    <title>Bytecap · Image compressor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">
+          <svg
+            viewBox="0 0 24 24"
+            width="38"
+            height="38"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5" /></svg
+          >Bytecap
+        </div>
+        <span class="muted row"
+          ><svg
+            width="16"
+            height="16"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          >
+            <rect x="4" y="10" width="16" height="12" rx="3" />
+            <path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg
+          >On this device</span
+        >
+      </header>
+      <div class="bar intro">
+        <div>
+          <h1>Image compressor</h1>
+          <p>
+            Fit JPG, PNG and WebP images under a file size limit and combine pages into a PDF.
+          </p>
+        </div>
+        <div class="tools">
+          <button id="demo">Reset demo</button
+          ><button id="open" class="primary">Choose images</button
+          ><input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+            id="file"
+          />
+        </div>
+      </div>
+      <div class="alert" id="notice" hidden role="alert"></div>
+      <div class="workspace">
+        <aside class="panel pad stack">
+          <h2>Output settings</h2>
+          <label for="mode">Apply limit to</label
+          ><select id="mode">
+            <option>Each image</option>
+            <option>Whole PDF</option>
+          </select>
+          <label for="target">Maximum size in KB</label
+          ><input id="target" type="number" min="10" max="20000" value="100" step="1" />
+          <div class="presets">
+            <button>50</button><button>100</button><button>200</button><button>500</button>
+          </div>
+          <div class="pair">
+            <div class="stack">
+              <label for="format">Format</label
+              ><select id="format">
+                <option>JPEG</option>
+                <option>WebP</option>
+              </select>
+            </div>
+            <div class="stack">
+              <label for="edge">Long edge</label
+              ><select id="edge">
+                <option>2400</option>
+                <option>1600</option>
+                <option>1200</option>
+                <option>800</option>
+                <option>600</option>
+              </select>
+            </div>
+          </div>
+          <button class="primary" id="process">Fit to limit</button>
+          <small
+            >1 KB = 1,000 bytes. Smaller limits can reduce dimensions. Transparent areas turn
+            white.</small
+          >
+        </aside>
+        <div class="stack">
+          <section class="panel totals">
+            <div><small>Input</small><b id="input">—</b></div>
+            <div><small>Output</small><b id="output">—</b></div>
+            <div><small id="delta">Saved</small><b id="saved">—</b></div>
+          </section>
+          <section class="panel pad stack">
+            <div class="bar">
+              <div class="row">
+                <h2>Files</h2>
+                <span class="badge" id="source">Demo</span>
+              </div>
+              <span id="status" role="status" class="muted"></span>
+            </div>
+            <div id="list"></div>
+            <button hidden id="pdf" class="primary">Download PDF</button
+            ><small id="help"
+              >Select an output to inspect it. Choose images to replace the list.</small
+            >
+          </section>
+        </div>
+      </div>
+      <details>
+        <summary>Limits and image quality</summary>
+        <p>
+          Choose up to 12 JPEG, PNG or WebP images. Maximum 20 MiB per input, 60 MiB per batch and
+          20 megapixels per image. The app encodes a still image and checks the result in bytes. A
+          combined PDF uses A4 pages with white margins and splits the available image budget
+          evenly. Read the small text before submitting a document.
+        </p>
+      </details>
+      <dialog id="viewer" aria-labelledby="inspect">
+        <div class="bar">
+          <h2 id="inspect">Output preview</h2>
+          <button id="close">Close</button>
+        </div>
+        <div class="scroll"><img id="photo" alt="Compressed result" /></div>
+        <p id="info" class="mono"></p>
+      </dialog>
+
+      <footer>
+        <span>Bytecap 0.1.0 · MIT · Nadir Nawaz</span><span>Files stay in this tab.</span>
+      </footer>
+    </main>
+    <script src="core.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

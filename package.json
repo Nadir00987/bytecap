@@ -1,0 +1,24 @@
+{
+  "name": "bytecap",
+  "description": "Fit JPG, PNG and WebP images under a file size limit and combine pages into a PDF.",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Nadir Nawaz",
+  "license": "MIT",
+  "keywords": [
+    "image-compression",
+    "jpg",
+    "webp",
+    "pdf",
+    "image-resizer"
+  ],
+  "main": "core.js",
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node scripts/browser.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "homepage": "https://bytecap-nadir.nadyi-s-0679.chatgpt.site"
+}
